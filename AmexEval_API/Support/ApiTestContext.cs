@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace AmexEval_API.Support;
 
-namespace AmexEval_API.Support
+public class ApiTestContext
 {
-    internal class ApiTestContext
-    {
-    }
+    public HttpResponseMessage? Response { get; set; }
+    public string? ResponseBody { get; set; }
 }
