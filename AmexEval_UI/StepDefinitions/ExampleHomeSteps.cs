@@ -64,4 +64,22 @@ public class ExampleHomeSteps
 
         //Assert.That(resultsMessageVisible, Is.True);
     }
+
+    [Then("the IANA search should return zero results")]
+    public async Task ThenTheIanaSearchShouldReturnZeroResults()
+    {
+        bool noResultsVisible =
+            await _ianaHomePage.IsNoResultsMessageVisibleAsync();
+
+        Assert.That(noResultsVisible, Is.True);
+    }
+
+    [Then("the IANA page should contain links")]
+    public async Task ThenTheIanaPageShouldContainLinks()
+    {
+        int linkCount =
+            await _ianaHomePage.GetLinkCountAsync();
+
+        Assert.That(linkCount, Is.GreaterThan(0));
+    }
 }

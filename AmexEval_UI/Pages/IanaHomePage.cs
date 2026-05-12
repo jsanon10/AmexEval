@@ -29,4 +29,22 @@ public class IanaHomePage
 
         return await resultBox.IsVisibleAsync();
     }
+
+    public async Task<bool> IsNoResultsMessageVisibleAsync()
+    {
+        var noResultsMessage = _page.Locator("xpath=//div[contains(text(),'Your search did not match any results.')]");
+
+    await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        return await noResultsMessage.IsVisibleAsync();
+    }
+
+    public async Task<int> GetLinkCountAsync()
+    {
+        await _page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        return await _page
+            .GetByRole(AriaRole.Link)
+            .CountAsync();
+    }
 }
